@@ -174,3 +174,59 @@ body {
   color: #334155;
   font-weight: 600;
 }
+
+.strategy-2029 {
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #84968f55;
+  padding: 24px 12px;
+}
+.strategy-2029-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  font: 600 16px/1.4 system-ui, sans-serif;
+  border-radius: 8px;
+}
+.strategy-2029-link:focus-visible {
+  outline: 3px solid #18ab68;
+  outline-offset: 5px;
+}
+.strategy-2029-note {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+.strategy-2029-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #38d681;
+  border-radius: 50%;
+  background: #10251e;
+  color: white;
+  font-size: 14px;
+}
+.strategy-2029-badge::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: inherit;
+  border-radius: inherit;
+  opacity: 0;
+  animation: strategy-2029-pulse 2.6s ease-out 2;
+}
+@keyframes strategy-2029-pulse {
+  from { opacity: .6; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strategy-2029-badge::after { animation: none; }
+}

@@ -107,3 +107,18 @@ def test_page_renders_shared_semantic_footer(page):
     raw_content = (ROOT / "web" / page).read_text(encoding="utf-8")
     assert 'class="site-footer__fork-btn"' in raw_content, f"{page} missing site-footer__fork-btn in footer"
     assert "data-books-fork-trigger" in raw_content, f"{page} missing data-books-fork-trigger in footer"
+
+
+@pytest.mark.parametrize('page', PAGES + ['index.html'])
+def test_strategy_document(page):
+    html = (ROOT / 'web' / page).read_text(encoding='utf-8')
+    url = 'https://www.sberbank.com/common/img/uploaded/files/info/strategiya2029.pdf'
+    expected = int(page in PAGES)
+    assert html.count(url) == html.count('class="strategy-2029"') == expected
+    if expected:
+        row = html.split('<div class="strategy-2029">')[1].split('</div>', 1)
+        assert row[1].lstrip().startswith('<footer data-site-footer')
+        assert row[0].count('<a ') == 1
+        assert f'href="{url}" target="_blank" rel="noopener"' in row[0]
+        assert 'aria-label="Стратегия Сбера 2029, официальный документ PDF (откроется в новой вкладке)"' in row[0]
+        assert 'Официальный документ · PDF' in row[0]
