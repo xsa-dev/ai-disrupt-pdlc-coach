@@ -15,7 +15,7 @@ const pages = {
 const widths = [390, 744];
 const port = 9231;
 const profile = `/tmp/header-cdp-${process.pid}`;
-const chrome = spawn("/usr/bin/google-chrome", [
+const chrome = spawn(process.env.CHROME_BIN || "/usr/bin/google-chrome", [
   "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
   `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "about:blank",
 ], { stdio: "ignore" });
@@ -127,6 +127,40 @@ try {
       if (Math.abs(item.headerHeight - baseline.headerHeight) > 0.5) throw new Error(`${item.page}@${width}: header height drift`);
     }
     console.log(`HEADER_VIEWPORT_PASS width=${width} pages=${measurements.length} overflow=0 nav=${rounded(baseline.nav.width)}x${rounded(baseline.nav.height)} brand=${rounded(baseline.brand.width)}x${rounded(baseline.brand.height)} header=${rounded(baseline.headerHeight)}`);
+  }
+
+  for (const page of [...Object.keys(pages), "course-openspec.html"]) {
+    await command("Page.navigate", { url: `http://127.0.0.1:8080/${page}` });
+    for (let attempt = 0; attempt < 50; attempt++) {
+      await sleep(100);
+      const probe = await command("Runtime.evaluate", {
+        expression: `location.pathname === '/${page}' && document.readyState === 'complete'`,
+      });
+      if (probe.result.value) break;
+      if (attempt === 49) throw new Error(`${page}: load timeout`);
+    }
+    for (const width of [360, 390, 744, 1200]) {
+      await command("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 1, mobile: false });
+      for (const motion of ["no-preference", "reduce"]) {
+        await command("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: motion }] });
+        const check = await command("Runtime.evaluate", { returnByValue: true, expression: `(() => {
+          const badge = document.querySelector('.strategy-2029-badge');
+          const ring = getComputedStyle(badge, '::after');
+          const rect = badge.getBoundingClientRect();
+          const link = badge.closest('a');
+          const row = link.getBoundingClientRect();
+          const text = badge.nextElementSibling.getBoundingClientRect();
+          const animation = '${motion}' === 'reduce' ? ring.animationName === 'none' :
+            ring.animationName === 'strategy-2029-pulse' && ring.animationIterationCount === '2' && ring.animationDuration === '2.6s';
+          return animation && rect.width === 48 && rect.height === 48 && row.left >= 0 && row.right <= innerWidth &&
+            rect.right <= text.left && text.right <= link.lastElementChild.getBoundingClientRect().left &&
+            document.documentElement.scrollWidth <= innerWidth && !performance.getEntriesByName(link.href).length;
+        })()` });
+        if (!check.result.value) throw new Error(`Strategy check failed: ${page}@${width} ${motion}`);
+      }
+    }
+    await command("Emulation.setEmulatedMedia", { features: [] });
+    console.log(`STRATEGY_VIEWPORT_PASS ${page}`);
   }
 } finally {
   if (ws) ws.close();
