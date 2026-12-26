@@ -14,7 +14,21 @@
   const close = document.createElement('button'); close.className = 'close'; close.textContent = '×'; close.setAttribute('aria-label', 'Закрыть помощника');
   const launcher = document.createElement('button'); launcher.className = 'launcher'; launcher.textContent = '✳ Спросить книгу'; launcher.setAttribute('aria-expanded', 'false'); launcher.setAttribute('aria-controls', 'pdlc-panel');
   function toggle(open) { panel.hidden = !open; launcher.setAttribute('aria-expanded', String(open)); if (open && !frame.src) frame.src = assistantUrl.href; if (!open) launcher.focus(); }
-  launcher.addEventListener('click', () => toggle(panel.hidden)); close.addEventListener('click', () => toggle(false));
+  // The hosted assistant permits framing on GitHub Pages, not on loopback previews.
+  const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  if (preview && assistantUrl.origin === 'https://0xhash.ru') {
+    const standalone = new URL(assistantUrl);
+    standalone.search = '';
+    launcher.removeAttribute('aria-expanded');
+    launcher.removeAttribute('aria-controls');
+    launcher.title = 'Открыть помощника в новой вкладке';
+    launcher.setAttribute('aria-label', 'Спросить книгу (откроется в новой вкладке)');
+    launcher.addEventListener('click', () => window.open(standalone.href, '_blank', 'noopener,noreferrer'));
+    root.append(style, launcher);
+    return;
+  }
+  launcher.addEventListener('click', () => toggle(panel.hidden));
+  close.addEventListener('click', () => toggle(false));
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
   panel.append(frame, close); root.append(style, panel, launcher);
 })();

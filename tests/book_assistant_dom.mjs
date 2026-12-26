@@ -37,3 +37,19 @@ if (page === 'diagnosis.html') assert.ok(dom.window.document.querySelector('#sta
 dom.window.close();
 }
 console.log(`book assistant: lazy load, HTTPS path, close, Escape and focus checks passed on ${pages.length} pages`);
+
+for (const host of ['127.0.0.1', 'localhost', '[::1]']) {
+  const html = fs.readFileSync(new URL('../web/diagnosis.html', import.meta.url), 'utf8');
+  const {window} = new JSDOM(html, {url: `http://${host}:8080/diagnosis.html`, runScripts: 'outside-only'});
+  const script = window.document.querySelector('script[src="book-assistant-widget.js"]');
+  Object.defineProperty(window.document, 'currentScript', {get: () => script});
+  const calls = [];
+  window.open = (...args) => calls.push(args);
+  window.eval(code);
+  const root = [...window.document.body.children].find(node => node.shadowRoot).shadowRoot;
+  assert.equal(root.querySelector('iframe'), null);
+  assert.equal(calls.length, 0);
+  root.querySelector('.launcher').click();
+  assert.deepEqual(calls, [['https://0xhash.ru/pdlc/', '_blank', 'noopener,noreferrer']]);
+  window.close();
+}
