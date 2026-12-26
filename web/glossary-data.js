@@ -187,9 +187,9 @@ window.__GLOSSARY_DATA__ = [
     term_en: "AI-Disrupt PDLC Whitepaper",
     category: "culture",
     tags: ["Methodology", "Whitepaper", "Sber"],
-    aliases: ["Белая книга", "Руководство по генеративной разработке ПО", "aipdlc.ru"],
-    definition_ru: "Официальное руководство по генеративной разработке ПО (версия 2.0), разработанное экспертами Сбера (aipdlc.ru), формулирующее системные принципы трансформации IT-производства в эпоху ИИ.",
-    definition_en: "The official guide to generative software development (v2.0) authored by Sberbank experts (aipdlc.ru), laying out systemic principles for modern AI-driven software production.",
+    aliases: ["Белая книга", "Руководство по генеративной разработке ПО", "agentic-ops.ru"],
+    definition_ru: "Официальное руководство по генеративной разработке ПО (версия 2.0), разработанное экспертами Сбера (agentic-ops.ru), формулирующее системные принципы трансформации IT-производства в эпоху ИИ.",
+    definition_en: "The official guide to generative software development (v2.0) authored by Sberbank experts (agentic-ops.ru), laying out systemic principles for modern AI-driven software production.",
     context_ru: "Первоисточник методологии, на основе которого построен обучающий сайт Disrupt PDLC Coach.",
     context_en: "The primary source and methodology foundation for the Disrupt PDLC Coach interactive platform."
   }

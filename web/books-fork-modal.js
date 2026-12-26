@@ -40,7 +40,7 @@
         '<p class="books-fork__desc" id="books-fork-desc">Базовое Руководство PDLC задаёт фундамент. Выберите специализированный трек под вашу роль:</p>' +
       '</div>' +
       '<div class="books-fork__grid">' +
-        '<a href="https://aipdlc.ru/ru/pslc" target="_blank" rel="noopener" class="books-fork__card books-fork__card--pslc">' +
+        '<a href="https://agentic-ops.ru/ru/pslc" target="_blank" rel="noopener" class="books-fork__card books-fork__card--pslc">' +
           '<div>' +
             '<span class="books-fork__card-tag books-fork__card-tag--pslc">← Эксплуатация ПО</span>' +
             '<h3 class="books-fork__card-title">AI-Disrupt PSLC</h3>' +
@@ -51,7 +51,7 @@
             '<span aria-hidden="true">↗</span>' +
           '</div>' +
         '</a>' +
-        '<a href="https://aipdlc.ru/ru/vibeppm" target="_blank" rel="noopener" class="books-fork__card books-fork__card--vibe">' +
+        '<a href="https://agentic-ops.ru/ru/vibeppm" target="_blank" rel="noopener" class="books-fork__card books-fork__card--vibe">' +
           '<div>' +
             '<span class="books-fork__card-tag books-fork__card-tag--vibe">Продуктовый трек →</span>' +
             '<h3 class="books-fork__card-title">Vibe PPM</h3>' +
@@ -64,10 +64,10 @@
         '</a>' +
       '</div>' +
       '<div class="books-fork__bridge">' +
-        'Базовый первоисточник: <a href="https://aipdlc.ru/documents/ru/whitepaper_full_ru.pdf" target="_blank" rel="noopener">Руководство по генеративной разработке ПО (Белая книга) →</a>' +
+        'Базовый первоисточник: <a href="https://agentic-ops.ru/documents/ru/whitepaper_full_ru.pdf" target="_blank" rel="noopener">Руководство по генеративной разработке ПО (Белая книга) →</a>' +
       '</div>' +
       '<div class="books-fork__footer">' +
-        'Автор концепции AI-Disrupt: Кирилл Меньшов • Правообладатель: <a href="https://aipdlc.ru/ru/" target="_blank" rel="noopener"><strong>ПАО Сбербанк</strong></a> • Независимый образовательный инструмент. Материалы цитируются в учебных целях (ст. 1274 ГК РФ) в соответствии с <a href="https://aipdlc.ru/ru/legal-info" target="_blank" rel="noopener">правилами использования материалов</a>.' +
+        'Автор концепции AI-Disrupt: Кирилл Меньшов • Правообладатель: <a href="https://agentic-ops.ru/ru/" target="_blank" rel="noopener"><strong>ПАО Сбербанк</strong></a> • Независимый образовательный инструмент. Материалы цитируются в учебных целях (ст. 1274 ГК РФ) в соответствии с <a href="https://agentic-ops.ru/ru/legal-info" target="_blank" rel="noopener">правилами использования материалов</a>.' +
       '</div>' +
     '</div>';
 

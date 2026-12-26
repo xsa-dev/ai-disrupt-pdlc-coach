@@ -122,10 +122,10 @@ assert.strictEqual(activeNavLink.textContent.trim(), "Глоссарий", "Acti
 assert(doc.querySelector("footer[data-site-footer]"), "data-site-footer must be present");
 const footerText = doc.querySelector("footer[data-site-footer]").textContent;
 assert(footerText.includes("Кирилл Меньшов") && footerText.includes("ПАО Сбербанк") && footerText.includes("xsa-dev"), "Footer must include full attribution contract");
-const footerAttrLink = doc.querySelector("footer[data-site-footer] a[href='https://aipdlc.ru/ru/']");
-assert(footerAttrLink, "Footer must link to https://aipdlc.ru/ru/");
-const footerLegalLink = doc.querySelector("footer[data-site-footer] a[href='https://aipdlc.ru/ru/legal-info']");
-assert(footerLegalLink, "Footer must link to https://aipdlc.ru/ru/legal-info");
+const footerAttrLink = doc.querySelector("footer[data-site-footer] a[href='https://agentic-ops.ru/ru/']");
+assert(footerAttrLink, "Footer must link to https://agentic-ops.ru/ru/");
+const footerLegalLink = doc.querySelector("footer[data-site-footer] a[href='https://agentic-ops.ru/ru/legal-info']");
+assert(footerLegalLink, "Footer must link to https://agentic-ops.ru/ru/legal-info");
 
 // 8. Citation Reference Box and Clipboard Interaction
 const citationBox = doc.querySelector("[data-citation-box]");
@@ -140,8 +140,8 @@ const copyBtn = doc.getElementById("copy-citation-btn");
 assert(copyBtn, "Copy citation button must exist");
 assert.strictEqual(copyBtn.getAttribute("aria-label"), "Скопировать образец библиографической ссылки", "Copy button must have accessible aria-label");
 
-const legalRuleLink = citationBox.querySelector("a[href='https://aipdlc.ru/ru/legal-info']");
-assert(legalRuleLink, "Citation box must link to https://aipdlc.ru/ru/legal-info");
+const legalRuleLink = citationBox.querySelector("a[href='https://agentic-ops.ru/ru/legal-info']");
+assert(legalRuleLink, "Citation box must link to https://agentic-ops.ru/ru/legal-info");
 assert.strictEqual(legalRuleLink.getAttribute("target"), "_blank", "Link to legal-info must open in _blank");
 assert(legalRuleLink.getAttribute("rel")?.includes("noopener"), "Link to legal-info must include rel=noopener");
 

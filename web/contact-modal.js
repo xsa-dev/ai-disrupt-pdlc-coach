@@ -47,7 +47,7 @@
         ])
       ]),
       el('ul', { class: 'contact-contacts' }, [
-        el('li', {}, [el('a', { href: 'https://aipdlc.ru/documents/ru/whitepaper_full_ru.pdf', target: '_blank', rel: 'noopener' }, [
+        el('li', {}, [el('a', { href: 'https://agentic-ops.ru/documents/ru/whitepaper_full_ru.pdf', target: '_blank', rel: 'noopener' }, [
           el('span', { class: 'c-badge c-badge--guide', 'aria-hidden': 'true', text: '📖' }),
           el('span', { class: 'c-label' }, [
             el('span', { class: 'c-kind', text: 'Руководство' }),
@@ -93,7 +93,7 @@
         el('div', { class: 'back-attr-line', text: 'Автор концепции: Кирилл Меньшов (ПАО Сбербанк)' }),
         el('div', { class: 'back-attr-line', text: 'Разработка сайта: xsa-dev' })
       ]),
-      el('p', { class: 'back-disclaimer', text: 'Отказ от ответственности: независимый некоммерческий образовательный инструмент. Цитирование материалов aipdlc.ru.' }),
+      el('p', { class: 'back-disclaimer', text: 'Отказ от ответственности: независимый некоммерческий образовательный инструмент. Цитирование материалов agentic-ops.ru.' }),
       el('p', { class: 'flip-hint', text: 'Спасибо, что заглянули' })
     ]);
 
