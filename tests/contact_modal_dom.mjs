@@ -77,7 +77,7 @@ async function run() {
     return txt.includes('Кирилл Меньшов') &&
       txt.includes('Сбербанк') &&
       txt.includes('xsa-dev') &&
-      txt.includes('aipdlc.ru') &&
+      txt.includes('agentic-ops.ru') &&
       txt.includes('Отказ от ответственности') &&
       txt.includes('некоммерческий');
   })());

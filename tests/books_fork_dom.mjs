@@ -106,7 +106,7 @@ assert.ok(closeBtn, 'Close button must exist');
 assert.equal(closeBtn.getAttribute('aria-label'), 'Закрыть');
 
 // Assert wings and links
-const pslcLink = dialog.querySelector('a[href="https://aipdlc.ru/ru/pslc"]');
+const pslcLink = dialog.querySelector('a[href="https://agentic-ops.ru/ru/pslc"]');
 assert.ok(pslcLink, 'PSLC link must exist');
 assert.equal(pslcLink.getAttribute('target'), '_blank');
 assert.equal(pslcLink.getAttribute('rel'), 'noopener');
@@ -116,13 +116,13 @@ assert.ok(pslcLink.textContent.includes('эксплуатации и сопро�
 assert.ok(pslcLink.textContent.includes('← Эксплуатация ПО'), 'PSLC operations label');
 assert.ok(!pslcLink.textContent.includes('Problem-Solving'), 'Reject incorrect PSLC expansion');
 
-const vibeLink = dialog.querySelector('a[href="https://aipdlc.ru/ru/vibeppm"]');
+const vibeLink = dialog.querySelector('a[href="https://agentic-ops.ru/ru/vibeppm"]');
 assert.ok(vibeLink, 'Vibe PPM link must exist');
 assert.equal(vibeLink.getAttribute('target'), '_blank');
 assert.equal(vibeLink.getAttribute('rel'), 'noopener');
 assert.ok(vibeLink.textContent.includes('Vibe PPM'), 'Vibe card text');
 
-const whitepaperLink = dialog.querySelector('a[href="https://aipdlc.ru/documents/ru/whitepaper_full_ru.pdf"]');
+const whitepaperLink = dialog.querySelector('a[href="https://agentic-ops.ru/documents/ru/whitepaper_full_ru.pdf"]');
 assert.ok(whitepaperLink, 'Whitepaper bridge link must exist');
 assert.equal(whitepaperLink.getAttribute('target'), '_blank');
 assert.equal(whitepaperLink.getAttribute('rel'), 'noopener');
@@ -134,12 +134,12 @@ assert.ok(footer.textContent.includes('Кирилл Меньшов'), 'Attributi
 assert.ok(footer.textContent.includes('ПАО Сбербанк'), 'Attribution must name ПАО Сбербанк');
 assert.ok(footer.textContent.includes('1274'), 'Citation must cite Art. 1274');
 
-const sberLink = footer.querySelector('a[href="https://aipdlc.ru/ru/"]');
-assert.ok(sberLink, 'Link to Sberbank aipdlc.ru/ru/ must exist');
+const sberLink = footer.querySelector('a[href="https://agentic-ops.ru/ru/"]');
+assert.ok(sberLink, 'Link to Sberbank agentic-ops.ru/ru/ must exist');
 assert.equal(sberLink.getAttribute('target'), '_blank');
 assert.equal(sberLink.getAttribute('rel'), 'noopener');
 
-const legalLink = footer.querySelector('a[href="https://aipdlc.ru/ru/legal-info"]');
+const legalLink = footer.querySelector('a[href="https://agentic-ops.ru/ru/legal-info"]');
 assert.ok(legalLink, 'Link to legal-info must exist');
 assert.equal(legalLink.getAttribute('target'), '_blank');
 assert.equal(legalLink.getAttribute('rel'), 'noopener');

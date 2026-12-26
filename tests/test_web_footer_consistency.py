@@ -14,12 +14,12 @@ PAGES = [
     "glossary.html",
 ]
 
-GUIDE_URL = "https://aipdlc.ru/documents/ru/whitepaper_full_ru.pdf"
+GUIDE_URL = "https://agentic-ops.ru/documents/ru/whitepaper_full_ru.pdf"
 CONCEPT_AUTHOR = "Кирилл Меньшов"
 COPYRIGHT_HOLDER = "ПАО Сбербанк"
 DEVELOPER_NICK = "xsa-dev"
-AIPDLC_URL = "https://aipdlc.ru/ru/"
-LEGAL_INFO_URL = "https://aipdlc.ru/ru/legal-info"
+RIGHTSHOLDER_URL = "https://agentic-ops.ru/ru/"
+LEGAL_INFO_URL = "https://agentic-ops.ru/ru/legal-info"
 
 
 class FooterParser(HTMLParser):
@@ -85,9 +85,9 @@ def test_page_renders_shared_semantic_footer(page):
     assert COPYRIGHT_HOLDER in text, f"{page} missing copyright holder '{COPYRIGHT_HOLDER}'"
     assert DEVELOPER_NICK in text, f"{page} missing developer attribution '{DEVELOPER_NICK}'"
 
-    # Check attribution links (aipdlc.ru/ru/, legal-info, and github.com/xsa-dev)
-    aipdlc_links = [link for link in parsed.links if link["attrs"].get("href") == AIPDLC_URL]
-    assert len(aipdlc_links) >= 1, f"{page} missing link to {AIPDLC_URL} in footer"
+    # Check attribution links (agentic-ops.ru/ru/, legal-info, and github.com/xsa-dev)
+    aipdlc_links = [link for link in parsed.links if link["attrs"].get("href") == RIGHTSHOLDER_URL]
+    assert len(aipdlc_links) >= 1, f"{page} missing link to {RIGHTSHOLDER_URL} in footer"
     assert any(link["attrs"].get("target") == "_blank" and "noopener" in link["attrs"].get("rel", "") for link in aipdlc_links)
 
     legal_links = [link for link in parsed.links if link["attrs"].get("href") == LEGAL_INFO_URL]
